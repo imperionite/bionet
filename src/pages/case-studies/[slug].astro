@@ -1,0 +1,332 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCaseStudies, getCaseStudyBySlug } from "../../lib/contentful";
+
+export async function getStaticPaths() {
+  const caseStudies = await getCaseStudies();
+  return caseStudies.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { slug: entry.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+const entry = await getCaseStudyBySlug(slug);
+if (!entry) {
+  return Astro.redirect("/404");
+}
+
+const bodyContent = entry.data.body;
+---
+
+<Layout title={`${entry.data.title} | Arnel Imperial`}>
+  <section class="case-hero">
+    <a href="/case-studies" class="back-link" rel="nofollow"
+      >← All Case Studies</a
+    >
+    <h1>{entry.data.title}</h1>
+    <div class="case-meta">
+      <span class="case-date">
+        {
+          entry.data.date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })
+        }
+      </span>
+    </div>
+  </section>
+
+  <article class="case-content">
+    <section class="case-overview">
+      <h2>Case Overview</h2>
+      <div class="excerpt-large">{entry.data.excerpt}</div>
+    </section>
+
+    <section class="case-details">
+      <h2>Problem & Solution</h2>
+      <div class="case-body" set:html={bodyContent} />
+    </section>
+
+    <section class="case-tech">
+      <h2>Tech Stack</h2>
+      <ul class="tech-list">
+        {entry.data.tech.map((tech) => <li>{tech}</li>)}
+      </ul>
+    </section>
+
+    {
+      entry.data.links && (
+        <section class="case-links">
+          <h2>Resources</h2>
+          <div class="link-group">
+            {entry.data.links.caseStudy && (
+              <a
+                href={entry.data.links.caseStudy}
+                class="btn-link primary"
+                rel="nofollow"
+              >
+                Related Case Study
+              </a>
+            )}
+            {entry.data.links.demo && (
+              <a
+                href={entry.data.links.demo}
+                class="btn-link secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo
+              </a>
+            )}
+            {entry.data.links.code && (
+              <a
+                href={entry.data.links.code}
+                class="btn-link accent"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Project
+              </a>
+            )}
+            {entry.data.links.docs && (
+              <a
+                href={entry.data.links.docs}
+                class="btn-link outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Documentation
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Layout>
+
+<style>
+  /* Hero Section */
+  .case-hero {
+    text-align: center;
+    padding: var(--space-lg) 0;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: var(--space-lg);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .case-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 var(--space-lg) 0;
+  }
+
+  .case-meta {
+    margin-top: var(--space-sm);
+  }
+
+  .case-date {
+    background: var(--hover);
+    color: var(--text-muted);
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* Main Content */
+  .case-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+  }
+
+  /* Section Spacing */
+  .case-overview,
+  .case-details,
+  .case-tech,
+  .case-links {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Section Headers */
+  .case-overview h2,
+  .case-tech h2,
+  .case-links h2 {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: var(--space-md);
+    display: inline-block;
+  }
+
+  .excerpt-large {
+    font-size: var(--font-size-lg);
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--hover);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  }
+
+  /* Case Body Content */
+  .case-body :global(h2) {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .case-body :global(h3) {
+    color: var(--accent);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .case-body :global(h4) {
+    color: var(--text-muted);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .case-body :global(pre) {
+    background: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    border-left: 4px solid var(--accent);
+    margin: var(--space-md) 0;
+  }
+
+  .case-body :global(ul),
+  .case-body :global(ol) {
+    padding-left: var(--space-xl);
+    margin: var(--space-lg) 0;
+  }
+
+  .case-body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .case-body :global(p) {
+    margin: var(--space-md) 0;
+    line-height: 1.7;
+  }
+
+  .case-body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin: var(--space-md) 0;
+  }
+
+  /* Tech Stack */
+  .tech-list {
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .tech-list li {
+    background: var(--hover);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    border: 1px solid var(--hover);
+    transition: all 0.2s ease;
+    list-style: none;
+  }
+
+  .tech-list li:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Link Buttons */
+  .link-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-link {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-link.primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-link.primary:hover {
+    background: var(--primary);
+  }
+
+  .btn-link.secondary,
+  .btn-link.accent {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-link.secondary:hover,
+  .btn-link.accent:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-link.outline {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  .btn-link.outline:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* Accessibility */
+  .back-link:focus,
+  .btn-link:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .link-group {
+      flex-direction: column;
+    }
+
+    .case-content {
+      padding: 0 var(--space-sm);
+    }
+
+    .tech-list {
+      flex-direction: column;
+    }
+  }
+</style>

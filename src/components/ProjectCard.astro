@@ -1,0 +1,65 @@
+---
+// src/components/ProjectCard.astro
+interface Props {
+  project: any;
+}
+
+const { project } = Astro.props;
+const links = project.data.links || {};
+---
+
+<div class="project-card enhanced">
+  <div class="project-header">
+    <h2>
+      <a href={`/projects/${project.slug}`} class="project-title-link" rel="nofollow">
+        {project.data.title}
+      </a>
+    </h2>
+    <span class="project-type">{project.data.type}</span>
+  </div>
+  
+  <p class="project-desc">{project.data.excerpt}</p>
+  
+  <ul class="tech-stack">
+    {project.data.tech.map((tech: unknown) => (
+      <li>{tech}</li>
+    ))}
+  </ul>
+  
+  <div class="project-links">
+    {links.caseStudy && (
+      <a href={links.caseStudy} class="project-link primary" rel="nofollow">
+        View Case Study
+      </a>
+    )}
+    {links.demo && (
+      <a href={links.demo} class="project-link secondary" target="_blank" rel="noopener noreferrer">
+        Live Demo
+      </a>
+    )}
+    {links.code && (
+      <a href={links.code} class="project-link tertiary" target="_blank" rel="noopener noreferrer">
+        View Code
+      </a>
+    )}
+    {links.docs && (
+      <a href={links.docs} class="project-link quaternary" target="_blank" rel="noopener noreferrer">
+        Docs
+      </a>
+    )}
+  </div>
+</div>
+
+<style>
+  /* Add this for the docs link */
+  .project-link.quaternary {
+    background: transparent;
+    color: var(--focus);
+    border-color: var(--focus);
+  }
+  
+  .project-link.quaternary:hover {
+    background: var(--focus);
+    color: white;
+  }
+</style>

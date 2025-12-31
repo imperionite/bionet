@@ -1,0 +1,378 @@
+---
+import Layout from "../../layouts/Layout.astro";
+// import { getCollection, getEntry } from "astro:content";
+// const { Content } = await entry.render();
+
+import { getProjects, getProjectBySlug } from "../../lib/contentful";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { slug: entry.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+
+const entry = await getProjectBySlug(slug);
+if (!entry) {
+  return Astro.redirect("/404");
+}
+
+const bodyContent = entry.data.body;
+---
+
+<Layout title={`${entry.data.title} | Arnel Imperial`}>
+  <section class="docs-hero">
+    <a href="/projects" class="back-link" rel="nofollow">← All Projects</a>
+    <h1>{entry.data.title}</h1>
+    <div class="project-meta">
+      <span class="project-type">{entry.data.type}</span>
+    </div>
+  </section>
+
+  <article class="docs-content">
+    <section class="docs-overview">
+      <h2>Project Overview</h2>
+      <div class="project-excerpt-large">{entry.data.excerpt}</div>
+    </section>
+
+    <section class="docs-features">
+      <h2>Technical Details</h2>
+      <!-- Contentful -->
+      <div class="project-body" set:html={bodyContent} />
+    </section>
+
+    <section class="docs-tech">
+      <h2>Tech Stack</h2>
+      <ul class="tech-list">
+        {entry.data.tech.map((tech) => <li>{tech}</li>)}
+      </ul>
+    </section>
+
+    {
+      entry.data.links && (
+        <section class="docs-resources">
+          <h2>Resources</h2>
+          <div class="resource-links">
+            {entry.data.links.caseStudy && (
+              <a
+                href={entry.data.links.caseStudy}
+                class="resource-btn primary"
+                rel="nofollow"
+              >
+                View Case Study
+              </a>
+            )}
+            {entry.data.links.demo && (
+              <a
+                href={entry.data.links.demo}
+                class="resource-btn secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo
+              </a>
+            )}
+            {entry.data.links.code && (
+              <a
+                href={entry.data.links.code}
+                class="resource-btn tertiary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Code
+              </a>
+            )}
+            {entry.data.links.docs && (
+              <a
+                href={entry.data.links.docs}
+                class="resource-btn quaternary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Documentation
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Layout>
+
+<style>
+  .docs-hero {
+    text-align: center;
+    padding: var(--space-xl) 0;
+    border-bottom: 3px solid var(--accent);
+    margin-bottom: var(--space-xl);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .docs-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+  }
+
+  .docs-content {
+    max-width: 900px;
+    margin-left: auto;
+    margin-left: auto;
+  }
+
+  .docs-overview,
+  .docs-features,
+  .docs-architecture,
+  .docs-setup,
+  .docs-api,
+  .docs-resources {
+    margin-bottom: var(--space-xl);
+  }
+
+  .docs-overview h2,
+  .docs-features h2,
+  .docs-architecture h2,
+  .docs-setup h2,
+  .docs-api h2,
+  .docs-resources h2 {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: var(--space-md);
+    display: inline-block;
+  }
+
+  .feature-list {
+    padding: 0;
+  }
+
+  .feature-list li {
+    padding: 0.75rem 0;
+    padding-left: 2rem;
+    position: relative;
+    border-left: 3px solid var(--hover);
+    transition: all 0.2s ease;
+    list-style: none;
+  }
+
+  .feature-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .feature-list li:hover {
+    border-left-color: var(--accent);
+    background: var(--hover);
+    padding-left: 2.5rem;
+  }
+
+  .architecture-diagram {
+    background: var(--hover);
+    padding: var(--space-md);
+    border-left: 4px solid var(--accent);
+    margin: var(--space-md) 0;
+  }
+
+  .code-block {
+    background: var(--surface);
+    padding: var(--space-sm);
+    border-radius: var(--border-radius);
+    font-family: "Monaco", "Menlo", monospace;
+    font-size: var(--font-size-sm);
+    overflow-x: auto;
+    color: var(--text);
+  }
+
+  .setup-steps {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .step {
+    padding: var(--space-md);
+    background: var(--hover);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  }
+
+  .step code {
+    background: var(--surface);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: var(--font-size-sm);
+    border: 1px solid var(--divider);
+  }
+
+  .api-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--space-md);
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .api-table th,
+  .api-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .api-table th {
+    background: var(--hover);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .api-table tr:hover {
+    background: var(--hover);
+  }
+
+  .resource-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .resource-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .resource-btn.primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .resource-btn.primary:hover {
+    background: var(--primary);
+  }
+
+  .resource-btn.secondary,
+  .resource-btn.tertiary {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .resource-btn.secondary:hover,
+  .resource-btn.tertiary:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* Project Body Content */
+  .project-body :global(h2) {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .project-body :global(h3) {
+    color: var(--accent);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .project-body :global(h4) {
+    color: var(--text-muted);
+    margin: var(--space-md) 0 var(--space-sm) 0;
+  }
+
+  .project-body :global(pre) {
+    background: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius);
+    overflow-x: auto;
+    border-left: 4px solid var(--accent);
+    margin: var(--space-md) 0;
+  }
+
+  .project-body :global(ul),
+  .project-body :global(ol) {
+    padding-left: var(--space-xl);
+    margin: var(--space-lg) 0;
+  }
+
+  .project-body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .project-body :global(p) {
+    margin: var(--space-md) 0;
+    line-height: 1.7;
+  }
+
+  .project-body :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin: var(--space-md) 0;
+  }
+
+   /* Tech Stack */
+  .tech-list {
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .tech-list li {
+    background: var(--hover);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    border: 1px solid var(--hover);
+    transition: all 0.2s ease;
+    list-style: none;
+  }
+
+  .tech-list li:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .resource-links {
+      flex-direction: column;
+    }
+
+    .api-table {
+      font-size: var(--font-size-sm);
+    }
+
+    .api-table th,
+    .api-table td {
+      padding: 0.75rem 0.5rem;
+    }
+  }
+</style>
