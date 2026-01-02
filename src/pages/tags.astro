@@ -1,135 +1,160 @@
 ---
+// src/pages/tags.astro
 import Layout from "../layouts/Layout.astro";
+import { getProjects, getCaseStudies } from "../lib/contentful.js";
 
-// Define all projects with their tags (tech stacks)
-const projects = [
-  {
-    title: "E-Commerce Platform",
-    type: "Project",
-    tags: ["Next.js", "PostgreSQL", "Stripe", "TailwindCSS"],
-    docUrl: "/docs/ecommerce-platform",
-    caseStudyUrl: "/projects/ecommerce-platform",
-    codeUrl: "https://github.com/arnel/ecommerce",
-    demoUrl: "#"
-  },
-  {
-    title: "Analytics Dashboard",
-    type: "Project",
-    tags: ["React", "TypeScript", "D3.js", "Node.js", "Socket.io", "Chart.js"],
-    docUrl: "/docs/analytics-dashboard",
-    caseStudyUrl: "/projects/analytics-dashboard",
-    codeUrl: "https://github.com/arnel/dashboard",
-    demoUrl: "#"
-  },
-  {
-    title: "Task Automation CLI",
-    type: "Project",
-    tags: ["Node.js", "TypeScript", "Commander.js", "AWS", "Docker"],
-    docUrl: "/docs/task-cli",
-    caseStudyUrl: "/projects/task-cli",
-    codeUrl: "https://github.com/arnel/task-cli",
-    demoUrl: "#"
-  }
-];
+// Fetch data from Contentful
+const projects = await getProjects();
+const caseStudies = await getCaseStudies();
 
-// Define all case studies with their tags
-const caseStudies = [
-  {
-    title: "Reducing Cart Abandonment by 34%",
-    type: "Case Study",
-    tags: ["Next.js", "PostgreSQL", "Stripe", "Redis"],
-    url: "/case-studies/ecommerce-checkout"
-  },
-  {
-    title: "60fps Analytics Dashboard at 10k+ Data Points",
-    type: "Case Study",
-    tags: ["React", "TypeScript", "D3.js", "WebSocket", "Canvas"],
-    url: "/case-studies/analytics-60fps"
-  },
-  {
-    title: "Multi-Cloud Deployment Automation",
-    type: "Case Study",
-    tags: ["Node.js", "TypeScript", "AWS", "Docker", "Commander.js"],
-    url: "/case-studies/task-cli-multi-cloud"
-  }
-];
-
-// Get all unique tags
-const allTags = [...new Set([
-  ...projects.flatMap(p => p.tags),
-  ...caseStudies.flatMap(c => c.tags)
-].sort())];
+// Get all unique tags from Contentful data
+const allProjectTags = projects.flatMap((p) => p.data.tech).filter(Boolean);
+const allCaseStudyTags = caseStudies
+  .flatMap((c) => c.data.tech)
+  .filter(Boolean);
+const allTags = [...new Set([...allProjectTags, ...allCaseStudyTags].sort())];
 ---
 
 <Layout title="Tags | Arnel Imperial">
+  <!-- Your existing HTML remains exactly the same -->
   <section class="tags-hero">
     <h1>Tech Stack</h1>
     <p class="hero-subtitle">
-      Browse projects and case studies by technology. Click any tag to filter results.
+      Browse projects and case studies by technology. Click any tag to filter
+      results.
     </p>
   </section>
 
   <section class="tags-filter">
-    <div class="tag-buttons" id="tagButtons" data-tags={JSON.stringify(allTags)}>
-      <button class="tag-btn active" data-tag="all">All Tags ({projects.length + caseStudies.length})</button>
-      {allTags.map(tag => (
-        <button class="tag-btn" data-tag={tag}>{tag}</button>
-      ))}
+    <div
+      class="tag-buttons"
+      id="tagButtons"
+      data-tags={JSON.stringify(allTags)}
+    >
+      <button class="tag-btn active" data-tag="all"
+        >All Tags ({projects.length + caseStudies.length})</button
+      >
+      {
+        allTags.map((tag) => (
+          <button class="tag-btn" data-tag={tag}>
+            {tag}
+          </button>
+        ))
+      }
     </div>
   </section>
 
   <section class="tags-content">
     <div class="projects-section" id="projectsSection">
-      <h2>Projects <span class="count" id="projectsCount">({projects.length})</span></h2>
+      <h2>
+        Projects <span class="count" id="projectsCount"
+          >({projects.length})</span
+        >
+      </h2>
       <div class="projects-grid" id="projectsGrid">
-        {projects.map((project) => (
-          <div class="project-card enhanced project-item" data-tags={JSON.stringify(project.tags)}>
-            <div class="project-header">
-              <h3>
-                <a href={project.docUrl} class="project-title-link" rel="nofollow">
-                  {project.title}
-                </a>
-              </h3>
-              <span class="project-type">Project</span>
+        {
+          projects.map(({ slug, data }) => (
+            <div
+              class="project-card enhanced project-item"
+              data-tags={JSON.stringify(data.tech)}
+            >
+              <div class="project-header">
+                <h3>
+                  <a
+                    href={`/projects/${slug}`}
+                    class="project-title-link"
+                    rel="nofollow"
+                  >
+                    {data.title}
+                  </a>
+                </h3>
+                <span class="project-type">{data.type}</span>
+              </div>
+              <p class="project-desc">{data.excerpt}</p>
+              <ul class="tech-stack">
+                {data.tech.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <div class="project-links">
+                {data.links.caseStudy && (
+                  <a
+                    href={data.links.caseStudy}
+                    class="project-link primary"
+                    rel="nofollow"
+                  >
+                    Case Study
+                  </a>
+                )}
+                {data.links.code && (
+                  <a
+                    href={data.links.code}
+                    class="project-link secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Code
+                  </a>
+                )}
+                {data.links.demo && (
+                  <a
+                    href={data.links.demo}
+                    class="project-link tertiary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo
+                  </a>
+                )}
+              </div>
             </div>
-            <p class="project-desc">
-              Built scalable checkout system with real-time inventory sync, reducing cart abandonment by 34%.
-            </p>
-            <ul class="tech-stack">
-              {project.tags.map(tag => <li>{tag}</li>)}
-            </ul>
-            <div class="project-links">
-              <a href={project.caseStudyUrl} class="project-link primary" rel="nofollow">Case Study</a>
-              <a href={project.codeUrl} class="project-link secondary" target="_blank" rel="noopener noreferrer">View Code</a>
-              <a href={project.demoUrl} class="project-link tertiary" target="_blank" rel="noopener noreferrer">Live Demo</a>
-            </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
 
     <div class="case-studies-section" id="caseStudiesSection">
-      <h2>Case Studies <span class="count" id="caseStudiesCount">({caseStudies.length})</span></h2>
+      <h2>
+        Case Studies <span class="count" id="caseStudiesCount"
+          >({caseStudies.length})</span
+        >
+      </h2>
       <div class="case-studies-grid" id="caseStudiesGrid">
-        {caseStudies.map((study) => (
-          <div class="case-study-card case-study-item" data-tags={JSON.stringify(study.tags)}>
-            <div class="case-header">
-              <h3>
-                <a href={study.url} class="case-title-link" rel="nofollow">
-                  {study.title}
-                </a>
-              </h3>
-              <span class="case-date">Dec 2025</span>
+        {
+          caseStudies.map(({ slug, data }) => (
+            <div
+              class="case-study-card case-study-item"
+              data-tags={JSON.stringify(data.tech)}
+            >
+              <div class="case-header">
+                <h3>
+                  <a
+                    href={`/case-studies/${slug}`}
+                    class="case-title-link"
+                    rel="nofollow"
+                  >
+                    {data.title}
+                  </a>
+                </h3>
+                <span class="case-date">
+                  {data.date.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                  })}
+                </span>
+              </div>
+              <p class="case-excerpt">{data.excerpt}</p>
+              <ul class="tech-stack">
+                {data.tech.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <a href={`/case-studies/${slug}`} class="read-more">
+                Read Case Study →
+              </a>
             </div>
-            <p class="case-excerpt">
-              How we built a real-time inventory sync system that cut checkout drop-off from 52% to 18%.
-            </p>
-            <ul class="tech-stack">
-              {study.tags.map(tag => <li>{tag}</li>)}
-            </ul>
-            <a href={study.url} class="read-more">Read Case Study →</a>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
   </section>
@@ -137,61 +162,85 @@ const allTags = [...new Set([
 
 <script>
   function initTagFilter() {
-    const tagButtons = document.querySelectorAll('.tag-btn');
-    const projectsGrid = document.getElementById('projectsGrid');
-    const caseStudiesGrid = document.getElementById('caseStudiesGrid');
-    const projectsCount = document.getElementById('projectsCount');
-    const caseStudiesCount = document.getElementById('caseStudiesCount');
+    const tagButtons = document.querySelectorAll(".tag-btn");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const caseStudiesGrid = document.getElementById("caseStudiesGrid");
+    const projectsCount = document.getElementById("projectsCount");
+    const caseStudiesCount = document.getElementById("caseStudiesCount");
 
-    tagButtons.forEach(button => {
-      button.addEventListener('click', (e) => {
-        const selectedTag = e.currentTarget.getAttribute('data-tag');
-        
+    if (
+      !projectsGrid ||
+      !caseStudiesGrid ||
+      !projectsCount ||
+      !caseStudiesCount
+    ) {
+      console.warn("Required elements for tag filter not found");
+      return;
+    }
+
+    tagButtons.forEach((button) => {
+      button.addEventListener("click", (e) => {
+        const currentTarget = e.currentTarget;
+        if (!currentTarget || !(currentTarget instanceof HTMLElement)) return;
+
+        const selectedTag = currentTarget.getAttribute("data-tag");
+
         // Update active button
-        tagButtons.forEach(btn => btn.classList.remove('active'));
-        e.currentTarget.classList.add('active');
+        tagButtons.forEach((btn) => btn.classList.remove("active"));
+        currentTarget.classList.add("active");
 
         // Filter projects
-        const projectItems = projectsGrid.querySelectorAll('.project-item');
+        const projectItems = projectsGrid.querySelectorAll(".project-item");
         let visibleProjects = 0;
-        
-        projectItems.forEach(item => {
-          const itemTags = JSON.parse(item.getAttribute('data-tags'));
-          if (selectedTag === 'all' || itemTags.includes(selectedTag)) {
-            item.style.display = 'block';
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
+
+        projectItems.forEach((item) => {
+          if (!(item instanceof HTMLElement)) return;
+
+          const itemTags = JSON.parse(item.getAttribute("data-tags") || "[]");
+
+          if (selectedTag === "all" || itemTags.includes(selectedTag)) {
+            item.style.display = "block";
+            item.style.opacity = "1";
+            item.style.transform = "translateY(0)";
             visibleProjects++;
           } else {
-            item.style.display = 'none';
+            item.style.display = "none";
           }
         });
-        
-        projectsCount.textContent = `(${visibleProjects})`;
+
+        if (projectsCount instanceof HTMLElement) {
+          projectsCount.textContent = `(${visibleProjects})`;
+        }
 
         // Filter case studies
-        const caseStudyItems = caseStudiesGrid.querySelectorAll('.case-study-item');
+        const caseStudyItems =
+          caseStudiesGrid.querySelectorAll(".case-study-item");
         let visibleCaseStudies = 0;
-        
-        caseStudyItems.forEach(item => {
-          const itemTags = JSON.parse(item.getAttribute('data-tags'));
-          if (selectedTag === 'all' || itemTags.includes(selectedTag)) {
-            item.style.display = 'block';
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
+
+        caseStudyItems.forEach((item) => {
+          if (!(item instanceof HTMLElement)) return;
+
+          const itemTags = JSON.parse(item.getAttribute("data-tags") || "[]");
+
+          if (selectedTag === "all" || itemTags.includes(selectedTag)) {
+            item.style.display = "block";
+            item.style.opacity = "1";
+            item.style.transform = "translateY(0)";
             visibleCaseStudies++;
           } else {
-            item.style.display = 'none';
+            item.style.display = "none";
           }
         });
-        
-        caseStudiesCount.textContent = `(${visibleCaseStudies})`;
+
+        if (caseStudiesCount instanceof HTMLElement) {
+          caseStudiesCount.textContent = `(${visibleCaseStudies})`;
+        }
       });
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTagFilter);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTagFilter);
   } else {
     initTagFilter();
   }
@@ -289,7 +338,7 @@ const allTags = [...new Set([
     gap: var(--space-lg);
   }
 
-  /* PROJECT CARDS - Matches projects.astro */
+  /* PROJECT CARDS */
   .project-card {
     border: 2px solid var(--divider);
     padding: var(--space-lg);
@@ -301,7 +350,7 @@ const allTags = [...new Set([
   }
 
   .project-card::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -370,7 +419,6 @@ const allTags = [...new Set([
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: var(--space-lg);
-    list-style: none;
     padding: 0;
   }
 
@@ -383,6 +431,7 @@ const allTags = [...new Set([
     color: var(--text-muted);
     white-space: nowrap;
     flex-shrink: 0;
+    list-style: none;
   }
 
   .project-links {
@@ -412,7 +461,7 @@ const allTags = [...new Set([
     color: white;
   }
 
-  /* CASE STUDY CARDS - Matches case-studies.astro */
+  /* CASE STUDY CARDS */
   .case-study-card {
     border: 2px solid var(--divider);
     padding: var(--space-lg);
@@ -424,7 +473,7 @@ const allTags = [...new Set([
   }
 
   .case-study-card::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -509,17 +558,17 @@ const allTags = [...new Set([
     .case-studies-grid {
       grid-template-columns: 1fr;
     }
-    
+
     .tag-buttons {
       justify-content: flex-start;
       overflow-x: auto;
       padding-bottom: 0.5rem;
     }
-    
+
     .tag-btn {
       flex-shrink: 0;
     }
-    
+
     .project-links {
       flex-direction: column;
     }

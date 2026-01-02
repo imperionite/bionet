@@ -1,0 +1,302 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Timeline - Arnel Imperial">
+  <section class="timeline-hero" aria-labelledby="timeline-heading">
+    <h1 id="timeline-heading">My Developer Journey</h1>
+
+    <p class="intro-text">
+      A chronological look at my journey in tech—from early curiosity and first
+      lines of code to meaningful projects and hard-earned lessons.
+    </p>
+  </section>
+
+  <section class="timeline-section" aria-labelledby="timeline-milestones">
+    <h2 id="timeline-milestones">Key Milestones</h2>
+
+    <div class="timeline">
+      <!-- Tech Awakening -->
+      <div class="timeline-item">
+        <div class="timeline-marker accent"></div>
+        <div class="timeline-content">
+          <h3>2019 - Tech Awakening</h3>
+          <p class="timeline-date">Age 16 • First Code</p>
+          <p>
+            Discovered programming through <strong>freeCodeCamp</strong>. Built
+            my first HTML/CSS webpage—a personal blog that nobody read. Fell in
+            love with
+            <em>"making things appear on screen"</em>.
+          </p>
+          <ul class="timeline-tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Self-Taught Phase -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>2020-2021 - Self-Taught Hobbyist</h3>
+          <p class="timeline-date">2 Years • 500+ Hours</p>
+          <p>
+            Devoured YouTube tutorials and documentation. Built 15+ weekend
+            projects including a <strong>Discord bot</strong> and <strong
+              >weather app</strong
+            >. First GitHub commit: a messy calculator app.
+          </p>
+          <ul class="timeline-tags">
+            <li>React</li>
+            <li>Node.js</li>
+            <li>Python</li>
+            <li>Git</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- College Entry -->
+      <div class="timeline-item">
+        <div class="timeline-marker accent"></div>
+        <div class="timeline-content">
+          <h3>2022 - BS IT Enrollment</h3>
+          <p class="timeline-date">Freshman Year</p>
+          <p>
+            Entered university majoring in Software Development. First A+ on a
+            <strong>database project</strong>. Realized self-taught skills gave
+            me a head start over classmates.
+          </p>
+          <ul class="timeline-tags">
+            <li>SQL</li>
+            <li>Java</li>
+            <li>Data Structures</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Internship / Major Project -->
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <h3>2024 - First Internship</h3>
+          <p class="timeline-date">3 Months • Production Code</p>
+          <p>
+            Landed <strong>frontend internship</strong> at local startup. Shipped
+            features used by 10K+ users. Learned <em>real-world code review</em>
+            and production deployment.
+          </p>
+          <ul class="timeline-tags">
+            <li>TypeScript</li>
+            <li>Next.js</li>
+            <li>CI/CD</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Present / Graduation -->
+      <div class="timeline-item current">
+        <div class="timeline-marker accent current-marker"></div>
+        <div class="timeline-content">
+          <h3>2025 - Graduation & Portfolio</h3>
+          <p class="timeline-date">BS IT • Software Development</p>
+          <p>
+            Graduating with <strong>3.8 GPA</strong>. Building this portfolio as
+            my
+            <em>digital handshake</em> for junior developer roles. Ready to contribute
+            clean, scalable code to production teams.
+          </p>
+          <div class="timeline-cta">
+            <a href="/projects" class="read-more">View Projects →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <p>
+      The journey is just beginning. <strong>What's next? </strong> Seeking developer
+      roles where I can continue to grow, contribute, and collaborate with talented
+      teams.
+    </p>
+    <a href="/projects" class="cta-button">Start With My Projects</a>
+  </section>
+</Layout>
+
+<style>
+  /* Timeline Container */
+  .timeline-section {
+    position: relative;
+    padding: var(--space-xl) 0;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* Timeline Line */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--divider);
+  }
+
+  /* Timeline Items */
+  .timeline-item {
+    position: relative;
+    margin-bottom: var(--space-xl);
+    padding-left: 4rem;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Timeline Markers */
+  .timeline-marker {
+    position: absolute;
+    left: 1.25rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--divider);
+    border: 3px solid var(--surface);
+    transition: all 0.3s ease;
+    z-index: 2;
+  }
+
+  .timeline-marker.accent {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+
+  .timeline-item.current .timeline-marker {
+    background: var(--accent);
+    transform: scale(1.3);
+    box-shadow:
+      0 0 0 4px var(--surface),
+      0 0 20px var(--accent);
+  }
+
+  .current-marker {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1.3);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+  }
+
+  /* Timeline Content */
+  .timeline-content {
+    background: var(--surface);
+    padding: var(--space-md);
+    border-left: 3px solid var(--divider);
+    position: relative;
+  }
+
+  .timeline-content h3 {
+    margin-bottom: var(--space-xs);
+    color: var(--text);
+  }
+
+  .timeline-date {
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-content p {
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Timeline Tags */
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--space-sm);
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-tags li {
+    background: var(--hover);
+    color: var(--text-muted);
+    padding: 0.25rem 0.75rem;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border-radius: 9999px;
+    border: 1px solid var(--muted-border);
+  }
+
+  /* Intro Text */
+  .intro-text {
+    font-size: var(--font-size-lg);
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  /* CTA */
+  .timeline-cta {
+    margin-top: var(--space-md);
+  }
+
+  .timeline-hero {
+    text-align: center;
+    padding: var(--space-xl) 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline-hero h1 {
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .timeline::before {
+      left: 1.5rem;
+    }
+
+    .timeline-item {
+      padding-left: 3rem;
+    }
+
+    .timeline-marker {
+      left: 0.75rem;
+    }
+
+    .timeline-content {
+      padding: var(--space-sm);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .current-marker {
+        animation: none;
+      }
+    }
+  }
+</style>

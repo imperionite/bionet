@@ -1,9 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { getRecentProjects, getRecentCaseStudies } from "../lib/contentful.js";
+
+const recentProjects = await getRecentProjects(2);
+const recentCaseStudies = await getRecentCaseStudies(2);
 ---
 
 <Layout title="Home | Arnel Imperial">
-  <!-- Hero/About Section -->
   <section id="about" class="about-professional">
     <h1>Hello, I'm Arnel Imperial</h1>
 
@@ -17,7 +20,7 @@ import Layout from "../layouts/Layout.astro";
         real-world problems.
       </p>
       <p>
-        I’m <strong>keen on creating user-friendly experiences</strong> by improving
+        I'm <strong>keen on creating user-friendly experiences</strong> by improving
         performance, ensuring scalability, prioritizing accessibility, contributing
         to system reliability, and fostering effective collaboration.
       </p>
@@ -41,24 +44,22 @@ import Layout from "../layouts/Layout.astro";
   <section id="projects">
     <h2>Recent Projects</h2>
     <div class="grid">
-      <div class="card">
-        <h3>Project 1: [Project Name]</h3>
-        <p>
-          A short description of the project showcasing your frontend/backend
-          skills.
-        </p>
-        <a href="/projects/project-1" class="read-more"> Read Project → </a>
-      </div>
-      <div class="card">
-        <h3>Project 2: [Project Name]</h3>
-        <p>A short description highlighting technical challenges solved.</p>
-        <a href="/projects/project-2" class="read-more"> Read Project → </a>
-      </div>
+      {
+        recentProjects.map(({ slug, data }) => (
+          <div class="card">
+            <h3>{data.title}</h3>
+            <p>{data.excerpt}</p>
+            <a href={`/projects/${slug}`} class="read-more">
+              Read Project →
+            </a>
+          </div>
+        ))
+      }
     </div>
     <div style="text-align: center; margin-top: 2rem;">
-      <a href="/projects" class="read-more" style="font-size: 1.1rem;"
-        >See All Projects →</a
-      >
+      <a href="/projects" class="read-more" style="font-size: 1.1rem;">
+        See All Projects →
+      </a>
     </div>
   </section>
 
@@ -66,29 +67,26 @@ import Layout from "../layouts/Layout.astro";
   <section id="case-studies">
     <h2>Recent Case Studies</h2>
     <div class="grid">
-      <div class="card">
-        <h3>Case Study 1: [Topic Name]</h3>
-        <p>A brief summary of the technical deep dive and lessons learned.</p>
-        <a href="/case-studies/case-study-1" class="read-more">
-          Read Case Study →
-        </a>
-      </div>
-      <div class="card">
-        <h3>Case Study 2: [Topic Name]</h3>
-        <p>Analysis of problem-solving approach and code implementation.</p>
-        <a href="/case-studies/case-study-2" class="read-more">
-          Read Case Study →
-        </a>
-      </div>
+      {
+        recentCaseStudies.map(({ slug, data }) => (
+          <div class="card">
+            <h3>{data.title}</h3>
+            <p>{data.excerpt}</p>
+            <a href={`/case-studies/${slug}`} class="read-more">
+              Read Case Study →
+            </a>
+          </div>
+        ))
+      }
     </div>
     <div style="text-align: center; margin-top: 2rem;">
-      <a href="/case-studies" class="read-more" style="font-size: 1.1rem;"
-        >See All Case Studies →</a
-      >
+      <a href="/case-studies" class="read-more" style="font-size: 1.1rem;">
+        See All Case Studies →
+      </a>
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Contact Section (unchanged) -->
   <section id="contact">
     <h2>Connect With Me</h2>
     <p>Location: Quezon City, Philippines</p>
