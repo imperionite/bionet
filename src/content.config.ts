@@ -1,6 +1,11 @@
-import { z, defineCollection, type CollectionEntry } from "astro:content";
+import { z, defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
 
 const caseStudies = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/caseStudies",
+  }),
   schema: z.object({
     title: z.string().max(120),
     date: z.coerce.date(),
@@ -19,10 +24,14 @@ const caseStudies = defineCollection({
 });
 
 const projectsCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/projects",
+  }),
   schema: z.object({
     title: z.string(),
     excerpt: z.string(),
-    type: z.string(), // as project type e.g. frontend, backend, fullstack etc
+    type: z.string(),
     featured: z.boolean().default(false),
     tech: z.array(z.string()),
     links: z
@@ -38,7 +47,5 @@ const projectsCollection = defineCollection({
 
 export const collections = {
   projects: projectsCollection,
-  caseStudies: caseStudies,
+  caseStudies,
 };
-
-// export type CaseStudy = CollectionEntry<"caseStudies">;
