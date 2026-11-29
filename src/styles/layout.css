@@ -1,0 +1,98 @@
+/* =========================================
+   PAGE CONTAINER
+========================================= */
+
+.container {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--content-width));
+  margin-inline: auto;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+main {
+  min-height: 70vh;
+}
+
+section {
+  padding-block: var(--space-xl);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+section:last-child {
+  border-bottom: 0;
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.section-heading {
+  margin-bottom: var(--space-lg);
+}
+
+.section-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 1.125rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 3.5rem;
+  }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-brand {
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-muted);
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 600px) {
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
