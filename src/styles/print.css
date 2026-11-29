@@ -1,7 +1,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 16mm;
   }
 
   :root {
@@ -19,9 +19,11 @@
     line-height: 1.45;
   }
 
-  .no-print,
-  nav,
-  .skip-link {
+  .skip-link,
+  .site-nav,
+  .header-resume,
+  .intro-actions,
+  .no-print {
     display: none !important;
   }
 
@@ -30,20 +32,38 @@
     max-width: none;
   }
 
+  .site-header {
+    padding-block: 0 12pt;
+    border-bottom: 1px solid #cccccc;
+  }
+
   section {
     padding-block: 12pt;
-    break-inside: avoid;
+    border-color: #cccccc;
   }
 
   h1,
   h2,
   h3 {
-    color: #000000;
+    color: #000000 !important;
     break-after: avoid;
   }
 
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  article,
+  .project-card,
+  .education-entry,
+  .skill-group {
+    break-inside: avoid;
+  }
+
   a {
-    color: #000000;
+    color: #000000 !important;
     text-decoration: none;
   }
 
@@ -53,8 +73,16 @@
     overflow-wrap: anywhere;
   }
 
-  img,
-  pre {
+  img {
+    max-width: 100%;
     break-inside: avoid;
+  }
+
+  .typewriter-text::after {
+    display: none;
+  }
+
+  .site-footer {
+    border-top: 1px solid #cccccc;
   }
 }
