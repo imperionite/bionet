@@ -1,0 +1,21 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="projects" class="content-section projects-section">
+  <div class="section-heading">
+    <span class="section-label">03 / Selected Work</span>
+    <h2>Featured Projects</h2>
+    <p class="section-description">
+      Selected software projects highlighting my development experience,
+      technical contributions, and project outcomes.
+    </p>
+  </div>
+
+  <div class="projects-list">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+</section>

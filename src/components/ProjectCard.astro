@@ -1,0 +1,76 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project-card">
+  <div class="project-topline">
+    <span class="project-type">{project.category}</span>
+    <span class="project-year">{project.year}</span>
+  </div>
+
+  <div class="project-heading">
+    <h3>{project.title}</h3>
+    <p class="project-subtitle">{project.subtitle}</p>
+  </div>
+
+  <p class="project-description">{project.description}</p>
+
+  <div class="project-contribution">
+    <span class="detail-label">ROLE AND CONTRIBUTIONS</span>
+    <p>{project.role}</p>
+
+    <ul>
+      {project.contributions.map((contribution: string) => (
+        <li>{contribution}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="project-stack">
+    <span class="detail-label">TECH STACK</span>
+
+    <div class="project-tags">
+      {project.technologies.map((technology: string) => (
+        <span>{technology}</span>
+      ))}
+    </div>
+  </div>
+
+  {project.metrics && (
+    <div class="project-results">
+      <span class="detail-label">EVALUATION RESULTS</span>
+
+      <div class="results-grid">
+        {project.metrics.map(
+          (metric: NonNullable<Project["metrics"]>[number]) => (
+            <div class="result-item">
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+              {metric.note && <small>{metric.note}</small>}
+            </div>
+          ),
+        )}
+      </div>
+
+      {project.resultsNote && (
+        <p class="project-results-note">{project.resultsNote}</p>
+      )}
+    </div>
+  )}
+
+  {project.links.length > 0 && (
+    <div class="project-links">
+      {project.links.map((link: Project["links"][number]) => (
+        <a href={link.url} target="_blank" rel="noopener noreferrer">
+          {link.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  )}
+</article>

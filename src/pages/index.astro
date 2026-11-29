@@ -4,6 +4,9 @@ import Header from "../components/Header.astro";
 import Introduction from "../components/Introduction.astro";
 import AboutSection from "../components/AboutSection.astro";
 import SkillsSection from "../components/SkillsSection.astro";
+import ProjectsSection from "../components/ProjectsSection.astro";
+import EducationSection from "../components/EducationSection.astro";
+import ContactSection from "../components/ContactSection.astro";
 ---
 
 <BaseLayout>
@@ -16,49 +19,15 @@ import SkillsSection from "../components/SkillsSection.astro";
 
     <SkillsSection />
 
-    <section id="projects">
-      <span class="section-label">03 / Selected Work</span>
-      <h2>Featured Projects</h2>
-      <p>Content coming in Phase 4.</p>
-    </section>
+    <ProjectsSection />
 
-    <section id="education">
-      <span class="section-label">04 / Background</span>
-      <h2>Education</h2>
-      <p>
-        Bachelor of Science in Information Technology
-        <br />
-        Major in Software Development
-      </p>
-      <p>
-        Mapúa Malayan Colleges Laguna
-        <br />
-        Expected Graduation: 2027
-      </p>
-    </section>
+    <EducationSection />
 
-    <section id="contact">
-      <span class="section-label">05 / Connect</span>
-      <h2>Get in Touch</h2>
-      <p>
-        <a href="mailto:lr.aimperial@mmdc.mcl.edu.ph">
-          lr.aimperial@mmdc.mcl.edu.ph
-        </a>
-      </p>
-      <p>
-        <a
-          href="https://github.com/imperionite"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub — imperionite
-        </a>
-      </p>
-    </section>
+    <ContactSection />
   </main>
 
   <footer class="container site-footer">
     <p>© {new Date().getFullYear()} Arnel Imperial.</p>
-    <a href="#introduction">Back to top ↑</a>
+    <a href="#site-nav">Back to top ↑</a>
   </footer>
 </BaseLayout>
