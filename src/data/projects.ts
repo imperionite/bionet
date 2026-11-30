@@ -47,7 +47,7 @@ export const projects: Project[] = [
       "Supabase",
       "Python",
       "k6",
-      "GitHub Actions"
+      "GitHub Actions",
     ],
     metrics: [
       {

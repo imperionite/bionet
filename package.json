@@ -7,10 +7,25 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "eslint src/",
+    "fmt": "prettier --write \"src/**/*.{astro,ts,js,css}\"",
+    "fmt:check": "prettier --check \"src/**/*.{astro,ts,js,css}\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
