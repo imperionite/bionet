@@ -1,37 +1,85 @@
-deploy:
-  name: Deploy to Vercel
-  needs: quality
-  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-  runs-on: ubuntu-latest
+name: CI and Deployment
 
-  env:
-    VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-    VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
 
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v6
+permissions:
+  contents: read
 
-    - name: Set up pnpm
-      uses: pnpm/action-setup@v4
-      with:
-        version: 12.24.0
+jobs:
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v7
-      with:
-        node-version: 24.18.0
-        cache: pnpm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-    - name: Install dependencies
-      run: pnpm install --frozen-lockfile
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.24.0
 
-    - name: Pull Vercel project settings
-      run: pnpm exec vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0
+          cache: pnpm
 
-    - name: Build for production
-      run: pnpm exec vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-    - name: Deploy to Vercel
-      run: pnpm exec vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+      - name: Check formatting
+        run: pnpm fmt:check
+
+      - name: Run ESLint
+        run: pnpm lint
+
+      - name: Check Astro and TypeScript
+        run: pnpm check
+
+      - name: Build production site
+        run: pnpm build
+
+  deploy:
+    name: Deploy to Vercel
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.24.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pull Vercel project settings
+        run: pnpm exec vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build for production
+        run: pnpm exec vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy to Vercel
+        run: pnpm exec vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
