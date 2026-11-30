@@ -6,4 +6,5 @@ export default defineConfig({
   site: "https://www.arnelimperial.com",
   output: "static",
   integrations: [sitemap()],
+  compressHTML: true,
 });
