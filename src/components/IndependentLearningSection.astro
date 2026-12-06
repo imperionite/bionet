@@ -1,0 +1,73 @@
+---
+import { independentLearning } from "../data/independent-learning";
+---
+
+<section id="independent-learning" class="content-section learning-section">
+  <div class="section-heading">
+    <span class="section-label">05 / Learning Journey</span>
+    <h2>Independent Learning</h2>
+
+    <p class="section-description">
+      My interest in software development began before my formal IT education.
+      Through independent learning and university-level open studies, I explored
+      different areas of computing and gradually built a foundation in
+      programming and software development.
+    </p>
+
+    <p class="section-description">
+      These early learning experiences helped shape my interest in technology
+      and eventually motivated me to pursue a formal degree in Information
+      Technology with a specialization in Software Development.
+    </p>
+  </div>
+
+  <div class="learning-timeline">
+    {independentLearning.map((entry) => (
+      <article class="learning-entry">
+        <div class="learning-marker" aria-hidden="true"></div>
+
+        <div class="learning-entry-content">
+          <div class="learning-entry-meta">
+            <span>{entry.date}</span>
+          </div>
+
+          <h3>{entry.title}</h3>
+
+          <p class="learning-institution">{entry.institution}</p>
+
+          {entry.programme && (
+            <p class="learning-programme">{entry.programme}</p>
+          )}
+
+          {entry.period && <p class="learning-period">{entry.period}</p>}
+
+          <p class="learning-description">{entry.description}</p>
+
+          {entry.topics && (
+            <ul class="learning-topics" aria-label="Areas of study">
+              {entry.topics.map((topic) => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+          )}
+
+          {entry.links.length > 0 && (
+            <div class="learning-links" aria-label="Supporting resources">
+              {entry.links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="learning-link"
+                >
+                  {link.label}
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
