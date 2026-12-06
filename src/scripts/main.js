@@ -1,60 +1,88 @@
-const typewriter = document.querySelector("[data-typewriter]");
+import "../styles/typewiter.css";
 
+const typewriter = document.querySelector("[data-typewriter]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (typewriter && !reducedMotion.matches) {
+if (typewriter) {
   const phrases = [
     "Backend Development",
     "RESTful API Engineering",
     "Frontend Development",
-    "Database Design",
-    "Exploring System Design & Software Evaluation",
+    "Database Integration & Data Persistence",
+    "System Design Exploration",
     "Problem-Solving",
     "Collaboration",
   ];
 
-  let phraseIndex = 0;
-  let characterIndex = phrases[0].length;
-  let deleting = false;
+  const finalText = "Software Development & Engineering";
 
-  const typeSpeed = 75;
-  const deleteSpeed = 40;
-  const pauseDuration = 1800;
+  const typeSpeed = 65;
+  const pauseDuration = 1500;
+  const fadeDuration = 500;
+
+  let phraseIndex = 0;
+  let characterIndex = 0;
+  let completedCycles = 0;
 
   function type() {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches) {
+      typewriter.textContent = finalText;
+      return;
+    }
 
     const currentPhrase = phrases[phraseIndex];
 
-    if (!deleting) {
+    // Type the phrase character by character
+    if (characterIndex < currentPhrase.length) {
       characterIndex++;
 
       typewriter.textContent = currentPhrase.slice(0, characterIndex);
-
-      if (characterIndex >= currentPhrase.length) {
-        deleting = true;
-        setTimeout(type, pauseDuration);
-        return;
-      }
 
       setTimeout(type, typeSpeed);
       return;
     }
 
-    characterIndex--;
+    // Pause before fading out
+    setTimeout(() => {
+      if (reducedMotion.matches) {
+        typewriter.textContent = finalText;
+        return;
+      }
 
-    typewriter.textContent = currentPhrase.slice(0, characterIndex);
+      typewriter.classList.add("is-fading");
 
-    if (characterIndex <= 0) {
-      deleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
+      // Wait for the fade-out animation
+      setTimeout(() => {
+        phraseIndex++;
 
-      setTimeout(type, 350);
-      return;
-    }
+        // Check if one complete cycle has finished
+        if (phraseIndex >= phrases.length) {
+          completedCycles++;
+          phraseIndex = 0;
+        }
 
-    setTimeout(type, deleteSpeed);
+        // Stop after two complete cycles
+        if (completedCycles >= 2) {
+          typewriter.textContent = finalText;
+          typewriter.classList.remove("is-fading");
+          typewriter.classList.add("is-final");
+          return;
+        }
+
+        // Prepare the next phrase
+        characterIndex = 0;
+        typewriter.textContent = "";
+        typewriter.classList.remove("is-fading");
+
+        setTimeout(type, 250);
+      }, fadeDuration);
+    }, pauseDuration);
   }
 
-  setTimeout(type, pauseDuration);
+  if (reducedMotion.matches) {
+    typewriter.textContent = finalText;
+  } else {
+    typewriter.textContent = "";
+    setTimeout(type, 500);
+  }
 }
