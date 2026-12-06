@@ -801,3 +801,141 @@
     flex-direction: column;
   }
 }
+
+/* Independent Learning */
+
+.learning-section .section-heading {
+  max-width: 700px;
+}
+
+.learning-section .section-description {
+  margin-bottom: 0.7rem;
+}
+
+.learning-timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-xl);
+  padding-left: 1.5rem;
+}
+
+.learning-timeline::before {
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0.6rem;
+  left: 0.3rem;
+  width: 1px;
+  background: var(--color-border);
+  content: "";
+}
+
+.learning-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 var(--space-xl);
+}
+
+.learning-marker {
+  position: absolute;
+  top: 0.35rem;
+  left: -1.5rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.learning-entry-content {
+  min-width: 0;
+}
+
+.learning-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.learning-entry h3 {
+  margin: 0.45rem 0 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.learning-institution {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.learning-programme,
+.learning-period {
+  margin: 0.2rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.learning-description {
+  max-width: 680px;
+  margin: 0.7rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.learning-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-topics li {
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.learning-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  margin-top: 0.8rem;
+}
+
+.learning-link {
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.learning-link + .learning-link::before {
+  margin: 0 0.75rem;
+  color: var(--color-muted);
+  content: "·";
+}
+
+.learning-link:hover,
+.learning-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .learning-timeline {
+    padding-left: 1.25rem;
+  }
+
+  .learning-marker {
+    left: -1.25rem;
+  }
+}
