@@ -1,0 +1,36 @@
+[data-typewriter] {
+  display: inline-block;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+[data-typewriter].is-fading {
+  opacity: 0;
+  transform: translateY(-8px);
+  filter: blur(3px);
+}
+
+[data-typewriter].is-final {
+  animation: focus-reveal 0.7s ease both;
+}
+
+@keyframes focus-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-typewriter],
+  [data-typewriter].is-final {
+    transition: none;
+    animation: none;
+  }
+}
